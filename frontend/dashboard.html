@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Decypher | Security Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                DECYPHER<span>.</span>
+            </div>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-link active">
+                    <span>◈</span>
+                    Overview
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>⌘</span>
+                    Decoy Assets
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>◉</span>
+                    Live Monitoring
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>⚠</span>
+                    Security Alerts
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>▤</span>
+                    Incidents
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>✧</span>
+                    AI Intelligence
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    SYSTEM ONLINE
+                </div>
+
+                <p>DECYPHER SECURITY PLATFORM</p>
+                <p>VERSION 1.0.0</p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="page-heading">
+                    <p>SECURITY OPERATIONS CENTER</p>
+                    <h1>Dashboard Overview</h1>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="live-indicator">
+                        <span class="status-dot"></span>
+                        LIVE MONITORING
+                    </div>
+
+                    <div class="profile">
+                        <div class="profile-avatar">A</div>
+
+                        <div>
+                            <h4>Administrator</h4>
+                            <p>Security Analyst</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD CONTENT -->
+
+            <section class="dashboard-content">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <p class="section-eyebrow">THREAT INTELLIGENCE CENTER</p>
+                        <h2>Welcome to Decypher.</h2>
+                        <p>Monitor suspicious activity. Investigate threats. Stay ahead.</p>
+                    </div>
+
+                    <button class="refresh-button" id="refreshButton">
+                        ↻ Refresh Data
+                    </button>
+
+                </div>
+
+
+                <!-- STATISTICS CARDS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>TOTAL DECOY ASSETS</span>
+                            <span class="stat-icon">◈</span>
+                        </div>
+
+                        <h2 id="totalDecoys">03</h2>
+                        <p>Registered decoy assets</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>TOTAL EVENTS</span>
+                            <span class="stat-icon">◉</span>
+                        </div>
+
+                        <h2 id="totalEvents">128</h2>
+                        <p>Recorded interactions</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>ACTIVE ALERTS</span>
+                            <span class="stat-icon warning">⚠</span>
+                        </div>
+
+                        <h2 id="activeAlerts">12</h2>
+                        <p>Alerts requiring attention</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>CRITICAL INCIDENTS</span>
+                            <span class="stat-icon danger">✕</span>
+                        </div>
+
+                        <h2 id="criticalIncidents">03</h2>
+                        <p>High-priority investigations</p>
+                    </div>
+
+                </div>
+
+
+                <!-- LOWER DASHBOARD -->
+
+                <div class="dashboard-grid">
+
+                    <div class="panel activity-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Threat Activity</h3>
+                                <p>Overview of recorded security events</p>
+                            </div>
+
+                            <span class="panel-tag">LAST 7 DAYS</span>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="threatChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel severity-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Threat Severity</h3>
+                                <p>Distribution of detected alerts</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="severityChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT ALERTS -->
+
+                <div class="panel alerts-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Recent Security Alerts</h3>
+                            <p>Latest suspicious decoy interactions</p>
+                        </div>
+
+                        <a href="#" class="view-all">View All ↗</a>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ALERT ID</th>
+                                    <th>DECOY ASSET</th>
+                                    <th>EVENT TYPE</th>
+                                    <th>SEVERITY</th>
+                                    <th>STATUS</th>
+                                    <th>TIMESTAMP</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="alertsTableBody">
+
+                                <tr>
+                                    <td>ALT001</td>
+                                    <td>Fake Admin Portal</td>
+                                    <td>Login Attempt</td>
+                                    <td><span class="severity-badge high">HIGH</span></td>
+                                    <td>Under Investigation</td>
+                                    <td>18:30:12</td>
+                                </tr>
+
+                                <tr>
+                                    <td>ALT002</td>
+                                    <td>Fake Database</td>
+                                    <td>Data Access</td>
+                                    <td><span class="severity-badge critical">CRITICAL</span></td>
+                                    <td>New</td>
+                                    <td>17:45:08</td>
+                                </tr>
+
+                                <tr>
+                                    <td>ALT003</td>
+                                    <td>Fake Confidential Document</td>
+                                    <td>Document Access</td>
+                                    <td><span class="severity-badge medium">MEDIUM</span></td>
+                                    <td>Resolved</td>
+                                    <td>16:20:44</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <footer class="dashboard-footer">
+                    DECYPHER © 2026 | CYBER DECEPTION & THREAT INTELLIGENCE
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
