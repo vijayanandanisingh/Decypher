@@ -1,18 +1,21 @@
 import json
+import requests 
+
 from pathlib import Path
 from datetime import datetime, timedelta
 # Load recorded events from events.json
 
 def load_events():
-    file_path = Path(__file__).with_name("events.json")
+    url = "http://127.0.0.1:8000/events"
 
-    if not file_path.exists():
+    try:
+        response = requests.get(url, timeout=5)
+        response.raise_for_status()
+        return response.json()
+
+    except requests.exceptions.RequestException as error:
+        print("Could not retrieve events from backend:", error)
         return []
-
-    with open(file_path, "r") as file:
-        events = json.load(file)
-
-    return events
 
 # Detect repeated interactions with the same decoy
 
@@ -25,6 +28,7 @@ def detect_repeated_interactions(events, threshold=3):
 
         if decoy_id in decoy_counts:
             decoy_counts[decoy_id] += 1
+            
         else:
             decoy_counts[decoy_id] = 1
 

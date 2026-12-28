@@ -20,6 +20,7 @@ def initialize_database():
             status TEXT DEFAULT 'active'
         )
     """)
+    
 
     # Table 2: Events
     connection.execute("""
@@ -46,6 +47,22 @@ def initialize_database():
             FOREIGN KEY (event_id) REFERENCES events(id)
         )
     """)
+    # Add new columns to support the detection engine
+        
+        
+    existing_columns = [
+            row["name"]
+            for row in connection.execute("PRAGMA table_info(alerts)").fetchall()
+        ]
+    
+    if "alert_id" not in existing_columns:
+            connection.execute("ALTER TABLE alerts ADD COLUMN alert_id TEXT")
+    
+    if "risk_score" not in existing_columns:
+            connection.execute("ALTER TABLE alerts ADD COLUMN risk_score INTEGER")
+    
+    if "reasons" not in existing_columns:
+            connection.execute("ALTER TABLE alerts ADD COLUMN reasons TEXT")
 
     # Table 4: Incidents
     connection.execute("""

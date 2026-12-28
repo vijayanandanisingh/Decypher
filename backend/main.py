@@ -1,9 +1,11 @@
-
+import json
 from fastapi import FastAPI, HTTPException
-from database import get_connection
+from database import get_connection,initialize_database
 from pydantic import BaseModel
 
 app = FastAPI(title="DECYPHER Backend")
+initialize_database()
+
 class Event(BaseModel):
     event_id: str
     decoy_id: str
@@ -11,6 +13,12 @@ class Event(BaseModel):
     action: str
     timestamp: str
     status: str
+class Alert(BaseModel):
+    alert_id: str
+    timestamp: str
+    risk_score: int
+    severity: str
+    reasons: list[str]    
 
 
 @app.get("/")
@@ -39,6 +47,45 @@ def get_alerts():
     connection.close()
 
     return [dict(row) for row in rows]
+@app.post("/alerts")
+def create_alert(alert: Alert):
+    connection = get_connection()
+
+    try:
+        connection.execute(
+            """
+            INSERT INTO alerts (
+                alert_id,
+                timestamp,
+                risk_score,
+                severity,
+                reasons,
+                message
+            )
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                alert.alert_id,
+                alert.timestamp,
+                alert.risk_score,
+                alert.severity,
+                json.dumps(alert.reasons),
+                ", ".join(alert.reasons)
+            )
+        )
+
+        connection.commit()
+
+        return {
+            "message": "Alert stored successfully",
+            "alert_id": alert.alert_id
+        }
+
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    finally:
+        connection.close()
 
 
 @app.get("/incidents")

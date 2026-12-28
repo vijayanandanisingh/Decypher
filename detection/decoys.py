@@ -1,5 +1,6 @@
 import json
 import uuid
+import requests
 from datetime import datetime
 from pathlib import Path
 # DECypher - Decoy Management
@@ -99,6 +100,26 @@ def record_interaction(decoy_id, action):
     # Save events
     with open(file_path, "w") as file:
         json.dump(events, file, indent=4)
+    # Send event to FastAPI backend
+
+    backend_url = "http://127.0.0.1:8000/events"
+
+    try:
+        response = requests.post(
+            backend_url,
+            json=event,
+            headers={"Content-Type": "application/json"},
+            timeout=5
+        )
+
+        response.raise_for_status()
+
+        print("Event successfully sent to backend!")
+        print("Backend response:", response.json())
+
+    except requests.exceptions.RequestException as error:
+        print("Could not send event to backend.")
+        print("Error:", error)    
 
     print("Suspicious Interaction Detected!")
     print("Event ID:", event["event_id"])

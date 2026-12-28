@@ -1,5 +1,7 @@
 import json
 import uuid
+import requests 
+
 from pathlib import Path
 from datetime import datetime
 from detection_engine import (
@@ -68,20 +70,24 @@ def save_alerts(alerts):
         print("No new alerts generated.")
         return
 
-    file_path = Path(__file__).with_name("alerts.json")
+    backend_url = "http://127.0.0.1:8000/alerts"
 
-    if file_path.exists():
-        with open(file_path, "r") as file:
-            existing_alerts = json.load(file)
-    else:
-        existing_alerts = []
+    for alert in alerts:
+        try:
+            response = requests.post(
+                backend_url,
+                json=alert,
+                timeout=5
+            )
 
-    existing_alerts.extend(alerts)
+            response.raise_for_status()
 
-    with open(file_path, "w") as file:
-        json.dump(existing_alerts, file, indent=4)
+            print("Alert successfully saved to database!")
+            print("Backend response:", response.json())
 
-    print("Alerts successfully saved!")
+        except requests.exceptions.RequestException as error:
+            print("Could not send alert to backend.")
+            print("Error:", error)
 # Test alert generation
 
 if __name__ == "__main__":
