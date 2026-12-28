@@ -1,4 +1,4 @@
-# DOOMSDAY: DECypher
+ ## Decypher
 
 An AI-Assisted Cyber Deception and Threat Intelligence Platform.
 
@@ -6,6 +6,3 @@ An AI-Assisted Cyber Deception and Threat Intelligence Platform.
 
 DECypher uses simulated digital decoys to detect and monitor suspicious interactions.
 
-## Team Project
-
-Cybersecurity Hackathon – Project Doomsday
