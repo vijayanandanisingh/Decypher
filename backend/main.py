@@ -1,8 +1,16 @@
 
 from fastapi import FastAPI, HTTPException
 from database import get_connection
+from pydantic import BaseModel
 
 app = FastAPI(title="DECYPHER Backend")
+class Event(BaseModel):
+    event_id: str
+    decoy_id: str
+    decoy_name: str
+    action: str
+    timestamp: str
+    status: str
 
 
 @app.get("/")
@@ -87,3 +95,57 @@ def update_incident_status(incident_id: int, status: str):
         "incident_id": incident_id,
         "status": status
     }
+
+@app.post("/events")
+def create_event(event: Event):
+    connection = get_connection()
+
+    try:
+        connection.execute(
+            """
+            INSERT INTO events (
+                event_id,
+                decoy_id,
+                decoy_name,
+                action,
+                timestamp,
+                status
+            )
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                event.event_id,
+                event.decoy_id,
+                event.decoy_name,
+                event.action,
+                event.timestamp,
+                event.status
+            )
+        )
+
+        connection.commit()
+
+        return {
+            "message": "Event stored successfully",
+            "event_id": event.event_id
+        }
+
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    finally:
+        connection.close()
+
+@app.get("/events")
+def get_events():
+    connection = get_connection()
+
+    try:
+        rows = connection.execute(
+            "SELECT * FROM events ORDER BY timestamp DESC"
+        ).fetchall()
+
+        return [dict(row) for row in rows]
+
+    finally:
+        connection.close()

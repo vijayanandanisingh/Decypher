@@ -25,11 +25,12 @@ def initialize_database():
     connection.execute("""
         CREATE TABLE IF NOT EXISTS events (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            decoy_id INTEGER,
-            event_type TEXT NOT NULL,
-            description TEXT,
-            timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (decoy_id) REFERENCES decoys(id)
+            event_id TEXT UNIQUE NOT NULL,
+            decoy_id TEXT NOT NULL,
+            decoy_name TEXT NOT NULL,
+            action TEXT NOT NULL,
+            timestamp TEXT NOT NULL,
+            status TEXT NOT NULL
         )
     """)
 
