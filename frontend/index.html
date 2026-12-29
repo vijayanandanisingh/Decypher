@@ -6,11 +6,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Decypher | Cyber Intelligence</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- NAVBAR -->
     <header class="navbar">
 
         <div class="logo">Decypher</div>
@@ -21,13 +23,23 @@
             <a href="#intelligence">Intelligence</a>
         </nav>
 
-        <a href="dashboard.html" class="nav-button">
-            Access Dashboard ↗
-        </a>
+        <!-- TOP RIGHT BUTTONS -->
+        <div class="nav-actions">
+
+            <a href="dashboard.html" class="nav-button">
+                Explore Platform ↗
+            </a>
+
+            <button type="button" class="nav-button">
+                Discover Decypher
+            </button>
+
+        </div>
 
     </header>
 
 
+    <!-- HERO SECTION -->
     <main class="hero" id="home">
 
         <div class="hero-content">
@@ -47,15 +59,12 @@
                 A smarter approach to digital security.
             </p>
 
+            <!-- ACCESS DASHBOARD BUTTON -->
             <div class="hero-buttons">
 
                 <a href="dashboard.html" class="primary-button">
-                    Explore Platform ↗
+                    Access Dashboard ↗
                 </a>
-
-                <button class="secondary-button">
-                    Discover Decypher
-                </button>
 
             </div>
 
@@ -67,6 +76,7 @@
         </div>
 
 
+        <!-- PARTICLE PORTRAIT -->
         <div class="portrait-container">
 
             <canvas id="particleCanvas"></canvas>
@@ -74,13 +84,14 @@
             <img
                 id="portraitSource"
                 src="assets/silhouette.jpeg"
-                alt="Male silhouette"
+                alt="Digital human silhouette"
                 hidden
             >
 
         </div>
 
 
+        <!-- BACKGROUND TEXT -->
         <div class="background-text">
             DECEPTION IS DEFENCE
         </div>
@@ -88,6 +99,7 @@
     </main>
 
 
+    <!-- PARTICLE ANIMATION SCRIPT -->
     <script src="script.js"></script>
 
 </body>

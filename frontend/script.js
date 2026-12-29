@@ -131,7 +131,7 @@ function createParticles() {
 
     const offsetX = Math.max(
         padding,
-        width - renderedWidth - padding
+        width - renderedWidth - padding - 400
     );
 
     const offsetY = (height - renderedHeight) / 2;

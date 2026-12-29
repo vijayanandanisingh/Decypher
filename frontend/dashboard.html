@@ -5,17 +5,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Decypher | Security Dashboard</title>
 
     <link rel="stylesheet" href="dashboard.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -23,45 +19,36 @@
     <div class="dashboard-container">
 
         <!-- SIDEBAR -->
-
         <aside class="sidebar">
 
-            <div class="sidebar-logo">
-                DECYPHER<span>.</span>
-            </div>
+            <div class="sidebar-logo">DECYPHER<span>.</span></div>
 
             <p class="sidebar-label">MAIN MENU</p>
 
             <nav class="sidebar-nav">
 
-                <a href="dashboard.html" class="nav-link active">
-                    <span>◈</span>
-                    Overview
+                <a href="#overview" class="nav-link active">
+                    <span>◈</span> Overview
                 </a>
 
-                <a href="#" class="nav-link">
-                    <span>⌘</span>
-                    Decoy Assets
+                <a href="#decoy-assets" class="nav-link">
+                    <span>⌘</span> Decoy Assets
                 </a>
 
-                <a href="#" class="nav-link">
-                    <span>◉</span>
-                    Live Monitoring
+                <a href="#live-monitoring" class="nav-link">
+                    <span>◉</span> Live Monitoring
                 </a>
 
-                <a href="#" class="nav-link">
-                    <span>⚠</span>
-                    Security Alerts
+                <a href="#security-alerts" class="nav-link">
+                    <span>⚠</span> Security Alerts
                 </a>
 
-                <a href="#" class="nav-link">
-                    <span>▤</span>
-                    Incidents
+                <a href="#incidents" class="nav-link">
+                    <span>▤</span> Incidents
                 </a>
 
-                <a href="#" class="nav-link">
-                    <span>✧</span>
-                    AI Intelligence
+                <a href="#ai-intelligence" class="nav-link">
+                    <span>✧</span> AI Intelligence
                 </a>
 
             </nav>
@@ -82,11 +69,9 @@
 
 
         <!-- MAIN CONTENT -->
-
         <main class="main-content">
 
             <!-- TOPBAR -->
-
             <header class="topbar">
 
                 <div class="page-heading">
@@ -116,10 +101,10 @@
 
 
             <!-- DASHBOARD CONTENT -->
-
             <section class="dashboard-content">
 
-                <div class="welcome-section">
+                <!-- WELCOME -->
+                <div class="welcome-section" id="overview">
 
                     <div>
                         <p class="section-eyebrow">THREAT INTELLIGENCE CENTER</p>
@@ -134,8 +119,7 @@
                 </div>
 
 
-                <!-- STATISTICS CARDS -->
-
+                <!-- STATISTICS -->
                 <div class="stats-grid">
 
                     <div class="stat-card">
@@ -143,40 +127,33 @@
                             <span>TOTAL DECOY ASSETS</span>
                             <span class="stat-icon">◈</span>
                         </div>
-
                         <h2 id="totalDecoys">03</h2>
                         <p>Registered decoy assets</p>
                     </div>
-
 
                     <div class="stat-card">
                         <div class="stat-top">
                             <span>TOTAL EVENTS</span>
                             <span class="stat-icon">◉</span>
                         </div>
-
                         <h2 id="totalEvents">128</h2>
                         <p>Recorded interactions</p>
                     </div>
-
 
                     <div class="stat-card">
                         <div class="stat-top">
                             <span>ACTIVE ALERTS</span>
                             <span class="stat-icon warning">⚠</span>
                         </div>
-
                         <h2 id="activeAlerts">12</h2>
                         <p>Alerts requiring attention</p>
                     </div>
-
 
                     <div class="stat-card">
                         <div class="stat-top">
                             <span>CRITICAL INCIDENTS</span>
                             <span class="stat-icon danger">✕</span>
                         </div>
-
                         <h2 id="criticalIncidents">03</h2>
                         <p>High-priority investigations</p>
                     </div>
@@ -184,8 +161,7 @@
                 </div>
 
 
-                <!-- LOWER DASHBOARD -->
-
+                <!-- CHARTS -->
                 <div class="dashboard-grid">
 
                     <div class="panel activity-panel">
@@ -224,25 +200,39 @@
                 </div>
 
 
-                <!-- RECENT ALERTS -->
-
-                <div class="panel alerts-panel">
+                <!-- SECURITY ALERTS -->
+                <div class="panel alerts-panel" id="security-alerts">
 
                     <div class="panel-header">
-
                         <div>
-                            <h3>Recent Security Alerts</h3>
-                            <p>Latest suspicious decoy interactions</p>
+                            <h3>Security Alerts</h3>
+                            <p>Review and manage suspicious decoy interactions</p>
                         </div>
 
-                        <a href="#" class="view-all">View All ↗</a>
+                        <span class="panel-tag">ALERT MANAGEMENT</span>
+                    </div>
+
+                    <div class="alert-controls">
+
+                        <input
+                            type="text"
+                            id="alertSearch"
+                            placeholder="Search by alert ID or decoy name..."
+                        >
+
+                        <select id="alertSeverityFilter">
+                            <option value="All">All Severities</option>
+                            <option value="Critical">Critical</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
 
                     </div>
 
                     <div class="table-wrapper">
 
                         <table>
-
                             <thead>
                                 <tr>
                                     <th>ALERT ID</th>
@@ -255,7 +245,6 @@
                             </thead>
 
                             <tbody id="alertsTableBody">
-
                                 <tr>
                                     <td>ALT001</td>
                                     <td>Fake Admin Portal</td>
@@ -282,15 +271,252 @@
                                     <td>Resolved</td>
                                     <td>16:20:44</td>
                                 </tr>
+                            </tbody>
+                        </table>
 
+                    </div>
+
+                    <p class="alert-result-count" id="alertResultCount">
+                        Showing 3 alerts
+                    </p>
+
+                </div>
+
+
+                <!-- INCIDENT MANAGEMENT -->
+                <div class="panel incidents-panel" id="incidents">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Incident Management</h3>
+                            <p>Investigate and track security incidents</p>
+                        </div>
+
+                        <span class="panel-tag">INCIDENT TRACKING</span>
+
+                    </div>
+
+
+                    <div class="incident-controls">
+
+                        <input
+                            type="text"
+                            id="incidentSearch"
+                            placeholder="Search incident ID or alert ID..."
+                        >
+
+                        <select id="incidentStatusFilter">
+                            <option value="All">All Statuses</option>
+                            <option value="Open">Open</option>
+                            <option value="Investigating">Investigating</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>INCIDENT ID</th>
+                                    <th>RELATED ALERT</th>
+                                    <th>DESCRIPTION</th>
+                                    <th>SEVERITY</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="incidentsTableBody">
                             </tbody>
 
                         </table>
 
                     </div>
 
+                    <p class="incident-result-count" id="incidentResultCount"></p>
+
                 </div>
 
+
+                <!-- DECOY ASSETS -->
+                <div class="panel decoys-panel" id="decoy-assets">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Decoy Assets Management</h3>
+                            <p>Monitor and manage registered decoy assets</p>
+                        </div>
+
+                        <span class="panel-tag">ASSET INVENTORY</span>
+                    </div>
+
+                    <div class="decoy-controls">
+
+                        <input
+                            type="text"
+                            id="decoySearch"
+                            placeholder="Search by asset name or ID..."
+                        >
+
+                        <select id="decoyStatusFilter">
+                            <option value="All">All Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ASSET ID</th>
+                                    <th>ASSET NAME</th>
+                                    <th>ASSET TYPE</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="decoysTableBody">
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <p class="decoy-result-count" id="decoyResultCount"></p>
+
+                </div>
+
+
+                <!-- LIVE MONITORING -->
+                <div class="panel monitoring-panel" id="live-monitoring">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Live Event Monitoring</h3>
+                            <p>Track interactions recorded by decoy assets</p>
+                        </div>
+
+                        <span class="panel-tag">DEMO EVENTS</span>
+                    </div>
+
+                    <div class="monitoring-controls">
+
+                        <input
+                            type="text"
+                            id="eventSearch"
+                            placeholder="Search event ID or decoy name..."
+                        >
+
+                        <select id="eventStatusFilter">
+                            <option value="All">All Status</option>
+                            <option value="Recorded">Recorded</option>
+                        </select>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>EVENT ID</th>
+                                    <th>DECOY ID</th>
+                                    <th>DECOY ASSET</th>
+                                    <th>INTERACTION</th>
+                                    <th>TIMESTAMP</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="eventsTableBody">
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <p class="monitoring-result-count" id="eventResultCount"></p>
+
+                </div>
+
+
+                <!-- AI INTELLIGENCE -->
+                <div class="panel ai-panel" id="ai-intelligence">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>AI Threat Intelligence</h3>
+                            <p>Analyze suspicious activity and understand potential threats</p>
+                        </div>
+
+                        <span class="panel-tag">AI ANALYSIS</span>
+
+                    </div>
+
+
+                    <div class="ai-input-section">
+
+                        <label for="aiIncidentSelect">Select Incident</label>
+
+                        <select id="aiIncidentSelect">
+
+                            <option value="">Choose an incident to analyze</option>
+
+                            <option value="INC001">
+                                INC001 - Repeated Login Attempts
+                            </option>
+
+                            <option value="INC002">
+                                INC002 - Suspicious Database Access
+                            </option>
+
+                            <option value="INC003">
+                                INC003 - Unauthorized Document Access
+                            </option>
+
+                            <option value="INC004">
+                                INC004 - Multiple Login Attempts
+                            </option>
+
+                        </select>
+
+                        <button
+                            class="ai-analyze-button"
+                            id="analyzeIncidentButton"
+                        >
+                            ✧ Analyze Incident
+                        </button>
+
+                    </div>
+
+
+                    <div class="ai-output" id="aiOutput">
+
+                        <div class="ai-placeholder">
+
+                            <span class="ai-icon">✧</span>
+
+                            <h3>AI Analysis Awaits</h3>
+
+                            <p>
+                                Select an incident and start the analysis
+                                to view its threat assessment.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOOTER -->
                 <footer class="dashboard-footer">
                     DECYPHER © 2026 | CYBER DECEPTION & THREAT INTELLIGENCE
                 </footer>
@@ -300,6 +526,18 @@
         </main>
 
     </div>
+
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="libs/chart.umd.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/alerts.js"></script>
+    <script src="js/decoys.js"></script>
+    <script src="js/monitoring.js"></script>
+    <script src="js/incidents.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/navigation.js"></script>
 
 </body>
 </html>
