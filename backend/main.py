@@ -1,4 +1,9 @@
 import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from ai.analyzer import analyze_incident
 from fastapi import FastAPI, HTTPException
 from database import get_connection,initialize_database
 from pydantic import BaseModel
@@ -43,24 +48,53 @@ def get_decoys():
 @app.get("/alerts")
 def get_alerts():
     connection = get_connection()
-    rows = connection.execute("SELECT * FROM alerts").fetchall()
-    connection.close()
 
-    return [dict(row) for row in rows]
+    try:
+        rows = connection.execute(
+            "SELECT * FROM alerts ORDER BY id DESC"
+        ).fetchall()
+
+        alerts = []
+
+        for row in rows:
+            alert = dict(row)
+
+            if alert.get("reasons"):
+                try:
+                    alert["reasons"] = json.loads(alert["reasons"])
+                except (json.JSONDecodeError, TypeError):
+                    alert["reasons"] = []
+
+            else:
+                alert["reasons"] = []
+
+            alerts.append(alert)
+
+        return alerts
+
+    finally:
+        connection.close()
 @app.post("/alerts")
 def create_alert(alert: Alert):
     connection = get_connection()
 
     try:
-        connection.execute(
+        existing_alert = connection.execute(
+            "SELECT id FROM alerts WHERE alert_id = ?",
+            (alert.alert_id,)
+        ).fetchone()
+
+        if existing_alert:
+            return {
+                "message": "Alert already exists",
+                "alert_id": alert.alert_id
+            }
+
+        cursor = connection.execute(
             """
             INSERT INTO alerts (
-                alert_id,
-                timestamp,
-                risk_score,
-                severity,
-                reasons,
-                message
+                alert_id, timestamp, risk_score,
+                severity, reasons, message
             )
             VALUES (?, ?, ?, ?, ?, ?)
             """,
@@ -74,18 +108,65 @@ def create_alert(alert: Alert):
             )
         )
 
+        alert_db_id = cursor.lastrowid
+
+        incident_data = {
+            "incident_id": f"INC-{alert.alert_id}",
+            "title": "Suspicious decoy interaction",
+            "description": ", ".join(alert.reasons),
+            "severity": alert.severity,
+            "status": "open",
+            "timestamp": alert.timestamp
+        }
+
+        alert_data = {
+            "id": alert_db_id,
+            "alert_id": alert.alert_id,
+            "risk_score": alert.risk_score,
+            "severity": alert.severity,
+            "reasons": alert.reasons
+        }
+
+        ai_result = analyze_incident({
+            "incident": incident_data,
+            "alert": alert_data
+        })
+
+        connection.execute(
+            """
+            INSERT INTO incidents (
+                alert_id, title, description,
+                severity, status, ai_analysis, timestamp
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                alert_db_id,
+                incident_data["title"],
+                incident_data["description"],
+                alert.severity,
+                "open",
+                json.dumps(ai_result),
+                alert.timestamp
+            )
+        )
+
         connection.commit()
 
         return {
-            "message": "Alert stored successfully",
-            "alert_id": alert.alert_id
+            "message": "Alert and incident created successfully",
+            "alert_id": alert.alert_id,
+            "incident_id": incident_data["incident_id"],
+            "ai_analysis": ai_result
         }
 
     except Exception as e:
+        connection.rollback()
         raise HTTPException(status_code=400, detail=str(e))
 
     finally:
         connection.close()
+        
 
 
 @app.get("/incidents")
