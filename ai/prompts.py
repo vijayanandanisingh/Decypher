@@ -15,6 +15,22 @@ Your tasks:
    and detection reasons.
 4. Suggest practical defensive actions.
 5. Mention the limitations of the available data.
+6. Interpret the risk score and severity according
+   to the DECYPHER detection rules:
+
+   - Repeated interactions: 30 points
+   - Multiple different decoys: 20 points
+   - Rapid activity: 30 points
+
+   Severity levels:
+   - Low: 0–29
+   - Medium: 30–49
+   - High: 50–69
+   - Critical: 70–80
+
+   Explain only the detection conditions supported
+   by the supplied reasons. Do not assume missing
+   event details.
 
 Important rules:
 - Use only the information provided.
@@ -24,6 +40,13 @@ Important rules:
 - Keep recommendations defensive and suitable
   for a simulated environment.
 - Do not include real credentials or sensitive data.
+- Recommendations must be based on the supplied
+  incident and alert data.
+- Do not assume source IP addresses, user identities,
+  devices, or session information are available.
+- Do not recommend actions outside the simulated
+  DECYPHER environment.
+- Keep recommendations practical, specific, and defensive.
 
 Return valid JSON only, using exactly these keys:
 
