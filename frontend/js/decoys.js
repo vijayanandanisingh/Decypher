@@ -1,5 +1,6 @@
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
+    await window.dashboardDataReady;
 
     const tableBody = document.getElementById("decoysTableBody");
     const searchInput = document.getElementById("decoySearch");
