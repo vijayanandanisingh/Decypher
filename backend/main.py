@@ -16,8 +16,6 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 initialize_database()
-
-
 class Event(BaseModel):
     event_id: str
     decoy_id: str
@@ -25,6 +23,7 @@ class Event(BaseModel):
     action: str
     timestamp: str
     status: str
+
 
 
 class Alert(BaseModel):
@@ -49,6 +48,7 @@ def format_incident(row):
     return incident
 
 
+
 @app.get("/")
 def home():
     return {"message": "Welcome to DECYPHER Backend!"}
@@ -62,7 +62,6 @@ def health():
 @app.get("/decoys")
 def get_decoys():
     connection = get_connection()
-
     try:
         rows = connection.execute(
             "SELECT * FROM decoys"
@@ -332,12 +331,12 @@ def create_event(event: Event):
             "message": "Event stored successfully",
             "event_id": event.event_id
         }
-
-    except Exception:
+    except Exception as e:
         connection.rollback()
+        logger.exception("Could not store event")
         raise HTTPException(
             status_code=400,
-            detail="Could not store event"
+            detail=str(e)
         )
 
     finally:
