@@ -1,5 +1,5 @@
 import json
-import requests 
+import requests
 
 from pathlib import Path
 from datetime import datetime, timedelta
@@ -28,7 +28,7 @@ def detect_repeated_interactions(events, threshold=3):
 
         if decoy_id in decoy_counts:
             decoy_counts[decoy_id] += 1
-            
+
         else:
             decoy_counts[decoy_id] = 1
 
@@ -113,4 +113,4 @@ def detect_rapid_activity(events, threshold=5, window_seconds=60):
         if count >= threshold:
             return True
 
-    return False    
+    return False

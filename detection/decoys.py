@@ -119,7 +119,7 @@ def record_interaction(decoy_id, action):
 
     except requests.exceptions.RequestException as error:
         print("Could not send event to backend.")
-        print("Error:", error)    
+        print("Error:", error)
 
     print("Suspicious Interaction Detected!")
     print("Event ID:", event["event_id"])
@@ -127,4 +127,3 @@ def record_interaction(decoy_id, action):
     print("Action:", event["action"])
     print("Time:", event["timestamp"])
     print("Event successfully saved!")
-

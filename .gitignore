@@ -1,5 +1,14 @@
-backend/.venv/
+# Python cache files
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+backend/.venv/
+
+# Environment variables and secrets
 .env
+
+# Local SQLite database files
 *.db
