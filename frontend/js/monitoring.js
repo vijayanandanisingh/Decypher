@@ -12,48 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // DEMO EVENT DATA
-    const events = [
-        {
-            eventId: "EVT001",
-            decoyId: "DEC001",
-            decoyName: "Fake Admin Portal",
-            action: "Login Attempt",
-            timestamp: "18:30:12",
-            status: "Recorded"
-        },
-        {
-            eventId: "EVT002",
-            decoyId: "DEC002",
-            decoyName: "Fake Confidential Document",
-            action: "Document Access",
-            timestamp: "18:25:08",
-            status: "Recorded"
-        },
-        {
-            eventId: "EVT003",
-            decoyId: "DEC003",
-            decoyName: "Fake Database",
-            action: "Database Query",
-            timestamp: "18:20:44",
-            status: "Recorded"
-        },
-        {
-            eventId: "EVT004",
-            decoyId: "DEC001",
-            decoyName: "Fake Admin Portal",
-            action: "Multiple Login Attempts",
-            timestamp: "18:15:30",
-            status: "Recorded"
-        },
-        {
-            eventId: "EVT005",
-            decoyId: "DEC003",
-            decoyName: "Fake Database",
-            action: "Data Access",
-            timestamp: "18:10:18",
-            status: "Recorded"
-        }
-    ];
+    const events = const events = window.events;
 
     function displayEvents() {
 

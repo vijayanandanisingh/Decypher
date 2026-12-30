@@ -2,7 +2,7 @@
 // DECYPHER DASHBOARD CHARTS
 
 // 1. THREAT ACTIVITY CHART
-
+window.dashboardDataReady.then(() => {
 const activityCanvas = document.getElementById("threatChart");
 
 if (activityCanvas) {
@@ -113,3 +113,4 @@ if (severityCanvas) {
     });
 
 }
+});

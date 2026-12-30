@@ -7,10 +7,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from ai.analyzer import analyze_incident
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from database import get_connection, initialize_database
 from pydantic import BaseModel
 
 app = FastAPI(title="DECYPHER Backend")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://decypher-wpg7.onrender.com"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+    allow_headers=["Content-Type"],
+)
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -243,7 +253,19 @@ def get_incidents():
     finally:
         connection.close()
 
+@app.get("/incidents")
+def get_incidents():
+    connection = get_connection()
 
+    try:
+        rows = connection.execute(
+            "SELECT * FROM incidents ORDER BY timestamp DESC"
+        ).fetchall()
+
+        return [dict(row) for row in rows]
+
+    finally:
+        connection.close()
 @app.get("/incidents/{incident_id}")
 def get_incident(incident_id: int):
     connection = get_connection()
