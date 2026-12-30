@@ -23,6 +23,12 @@ class Event(BaseModel):
     action: str
     timestamp: str
     status: str
+class Alert(BaseModel):
+    alert_id: str
+    timestamp: str
+    risk_score: int
+    severity: str
+    reasons: list[str]    
 
 
 
@@ -139,6 +145,7 @@ def create_alert(alert: Alert):
         alert_db_id = cursor.lastrowid
 
         incident_data = {
+            "incident_id": f"INC-{alert.alert_id}",
             "title": "Suspicious decoy interaction",
             "description": ", ".join(alert.reasons),
             "severity": alert.severity,
