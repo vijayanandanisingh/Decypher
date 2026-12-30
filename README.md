@@ -1,5 +1,4 @@
-# DECYPHER
-### Deceive. Detect. Defend.
+﻿# DOOMSDAY: DECypher
 
 **An AI-Assisted Cyber Deception and Threat Intelligence Platform**
 
@@ -246,10 +245,10 @@ An interaction with a decoy is a signal for investigation, not proof of maliciou
 
 ## 11. Project Information
 
-**Project Name:** DECYPHER  
-**Tagline:** Deceive. Detect. Defend.  
-**Event:** Project Doomsday – The Multiverse Protocol  
-**Domain:** Cybersecurity  
+**Project Name:** DECYPHER
+**Tagline:** Deceive. Detect. Defend.
+**Event:** Project Doomsday – The Multiverse Protocol
+**Domain:** Cybersecurity
 **Project Type:** AI-Assisted Cyber Deception and Threat Intelligence Platform
 
 ---
