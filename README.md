@@ -1,26 +1,22 @@
-# DOOMSDAY: DECypher
+﻿# DOOMSDAY: DECypher
 
 An AI-Assisted Cyber Deception and Threat Intelligence Platform.
 
 ## Project Overview
 
-DECypher uses simulated digital decoys to detect and monitor suspicious interactions.
-
-## Team Project
-
-Cybersecurity Hackathon – Project Doomsday
+DECypher uses simulated digital decoys to detect and monitor suspicious interactions. It combines rule-based detection, backend event storage, and AI-assisted incident analysis.
 
 ## AI Incident Analysis
 
-DECypher includes an AI-powered incident analysis module using Google's Gemini API.
+DECypher uses Google's Gemini API to analyze detected incidents.
 
 ### Features
 
-- Generates a summary of detected incidents.
-- Identifies possible suspicious activity based on supplied evidence.
-- Explains risk scores and severity levels according to DECYPHER detection rules.
+- Summarizes detected incidents.
+- Identifies possible suspicious activity from supplied evidence.
+- Interprets risk scores and severity levels.
 - Suggests defensive actions within the simulated environment.
-- Describes limitations of the available incident data.
+- Explains limitations of the available incident data.
 - Validates incident inputs and AI-generated responses.
 
 ### AI Module
@@ -31,7 +27,7 @@ Main function:
 
 `analyze_incident(incident_data: dict) -> dict`
 
-It accepts incident and alert information and returns a structured analysis containing:
+It returns:
 
 - `summary`
 - `likely_activity`
@@ -39,37 +35,33 @@ It accepts incident and alert information and returns a structured analysis cont
 - `recommended_actions`
 - `limitations`
 
-### Setup
+## Setup
 
-1. Install the Gemini SDK:
+1. Install the project dependencies:
 
-   `pip install google-genai`
+   `pip install -r backend/requirements.txt`
 
-2. Configure your Gemini API key as the `GEMINI_API_KEY` environment variable.
+2. Configure `GEMINI_API_KEY` as an environment variable before starting the backend.
 
-3. Optionally configure `GEMINI_MODEL` to select a model. The default is `gemini-3.5-flash-lite`.
+3. Optionally configure `GEMINI_MODEL` to select a Gemini model. The default is `gemini-3.5-flash-lite`.
+
+4. Start the backend from the project root:
+
+   `python -m uvicorn main:app --app-dir backend --reload`
 
 **Security:** Never commit API keys or `.env` files to the repository.
 
-### Testing
+## Testing
 
-Install pytest:
+Run the complete test suite:
 
-`pip install pytest`
+`python -m pytest -v`
 
-Run the AI analyzer tests:
+The tests cover detection rules, incident input validation, AI response validation, and mocked Gemini analysis.
 
-`python -m pytest tests/test_analyzer.py -v`
-
-The test suite covers:
-- Incident input validation.
-- AI response validation.
-- Successful mocked Gemini analysis.
-- Invalid JSON response handling.
-
-### Limitations
+## Limitations
 
 - Analysis is based only on the incident and alert data supplied to the AI module.
-- AI-generated conclusions are advisory and should not be treated as confirmed findings.
+- AI-generated conclusions are advisory and are not confirmed findings.
 - AI analysis does not replace the rule-based detection system.
-- Backend integration is handled separately.
+- If AI analysis fails, the backend can retain the incident without an AI analysis result.
